@@ -1,0 +1,1 @@
+"""Intraday scanner backend application."""
