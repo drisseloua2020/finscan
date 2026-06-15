@@ -211,14 +211,14 @@ netstat -ano | Select-String ':8003'
 netstat -ano | Select-String ':5174'
 Stop-Process -Id <backend_pid>,<frontend_pid> -Force
 
-cd C:\Users\dripr\OneDrive\Documents\StockAnalyzer\backend
+cd StockAnalyzer\backend
 python -m uvicorn app.main:app --host 127.0.0.1 --port 8003
 ```
 
 In another PowerShell window:
 
 ```powershell
-cd C:\Users\dripr\OneDrive\Documents\StockAnalyzer\frontend
+cd StockAnalyzer\frontend
 $env:VITE_API_BASE_URL="http://127.0.0.1:8003/api"
 npm run dev -- --host 127.0.0.1 --port 5174
 ```
